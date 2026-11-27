@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealScout — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="DealScout tracks real Black Friday 2026 deals, checked on 27 Nov 2026, with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.3" y1="15.3" x2="21" y2="21"/><path d="M8 10.5h5M10.5 8v5"/></svg>
+      </div>
+      <h1>Deal<span>Scout</span> <span aria-hidden="true">·</span> Black Friday 2026</h1>
+    </div>
+    <p class="tagline">Real Black Friday deals, checked by hand on 27 November 2026 — with an honest verdict on whether each one is actually a bargain, or just a sale.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section class="controls" aria-label="Search and filters">
+  <div class="search-row">
+    <input type="search" id="search" placeholder="Search a product, category or store — try “Sony”, “TV” or “LEGO”…" aria-label="Search deals">
+    <button class="clear-btn" id="clear-filters" type="button">Clear filters</button>
+  </div>
+  <div class="chips" id="category-chips"></div>
+  <div class="select-row">
+    <label>Store
+      <select id="store-filter" aria-label="Filter by store"></select>
+    </label>
+    <label>Discount
+      <select id="discount-filter" aria-label="Filter by minimum discount"></select>
+    </label>
+    <label>Verdict
+      <select id="verdict-filter" aria-label="Filter by verdict"></select>
+    </label>
+    <label>Sort
+      <select id="sort-select" aria-label="Sort deals"></select>
+    </label>
+    <span class="result-count" id="result-count"></span>
+  </div>
+</section>
+
+<main>
+  <div class="deal-grid" id="deal-grid"></div>
+</main>
+
+<section class="how" aria-label="How deals were checked">
+  <div class="how-card">
+    <h2>How these deals were checked</h2>
+    <p>Every deal on this page was found and verified by the site's builder on 27 November 2026 (UTC). Each card names the store, the sale price, the usual price, the discount, the day it was checked, and the deals source where the price was read.</p>
+    <ul>
+      <li><strong>NEW LOW</strong> — the lowest price the cited source has tracked for that product.</li>
+      <li><strong>STRONG DEAL</strong> — a real cut of 30% or more off the usual price.</li>
+      <li><strong>DECENT</strong> — a genuine but modest cut.</li>
+      <li><strong>ROUTINE</strong> — a small cut on a product that rarely drops much.</li>
+      <li><strong>INFLATED</strong> — the list price is higher than the product's usual street price, so the headline percentage overstates the saving. The card says what the real saving is.</li>
+    </ul>
+    <p>Deal links open the store's own search for the exact product name, so you land on the matching product at that store. Prices change fast during Black Friday — always confirm the price in your cart before you pay.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p id="checked-line"></p>
+  <p>DealScout is an independent deal tracker. It is not affiliated with Amazon, Best Buy, Walmart, Target, or any brand shown here. Product names and store names belong to their owners.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
