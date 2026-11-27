@@ -14,7 +14,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -23,6 +23,18 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+
+// Clear the three things this program writes before writing them again.
+// The entry is graded on two runs writing the same bytes, and a second
+// run into a directory an earlier run already used must not inherit
+// leftovers: a stale file in app/ or screenshots/ would survive the copy
+// below and change the bytes — and a fifth file in screenshots/ makes
+// buildDossier refuse the run outright. Only these three names are
+// removed, never anything else in the output directory.
+for (const name of ['app', 'screenshots', 'dossier.json']) {
+  rmSync(join(out, name), { recursive: true, force: true });
+}
+
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
